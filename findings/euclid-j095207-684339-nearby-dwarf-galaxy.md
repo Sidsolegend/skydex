@@ -3,7 +3,7 @@ id: euclid-j095207-684339-nearby-dwarf-galaxy
 name: "Euclid J095207.7+684339"
 batch_count: null
 short_description: "A small blue galaxy whose public spectrum shows it is nearby, probably behind the M81 group"
-claim: "The catalogued source WISEA J095207.94+684338.1 is a nearby low-luminosity dwarf galaxy candidate: a public DESI DR1 spectrum gives z = 0.001846 (553 km/s), which our own line fits confirm (H-alpha at 555 +/- 2 km/s), and Euclid shows a blue, irregular, low-surface-brightness body. If its speed traces distance it is roughly 9.5 Mpc away with M_r near -11.5; we found no earlier report that identifies it as a nearby dwarf."
+claim: "The catalogued source WISEA J095207.94+684338.1 is a nearby low-luminosity dwarf galaxy candidate: a public DESI DR1 spectrum gives z = 0.001846 (553 km/s), which our own line fits confirm (H-alpha at 555 +/- 2 km/s), and Euclid shows a blue, irregular, low-surface-brightness body. If its speed traces distance it is roughly 9.5 Mpc away with M_r near -11.5; it was already listed, without a distance, in the public GOBLIN table of dwarf galaxy candidates (Heesters et al. 2025), and we found no earlier report that gives it a nearby distance."
 claim_type: "identification of a nearby dwarf from public imaging and an existing public spectrum"
 status: candidate
 kind: nearby-dwarf-galaxy-candidate
@@ -34,6 +34,9 @@ summary_rows:
   - label: "Distance"
     value: "about 9.5 Mpc, rough"
     dim: "from speed alone (693 km/s in the Local Group frame, H0 = 73); not a direct measurement"
+  - label: "Likely neighbours"
+    value: "NGC 2787, UGC 4998, UGC 5423 and DDO 87"
+    dim: "listed at 7.5 to 8.7 Mpc and 340 to 700 km/s; membership not proven"
   - label: "Brightness"
     value: "VIS 18.6; SDSS g 18.79, r 18.58"
     dim: "M_r near -11.5 at 9.5 Mpc, after dust correction"
@@ -67,8 +70,12 @@ known_check:
     - "Text of the nearby-dwarf papers arXiv:2210.11070, 2411.15603, 2607.11659 and 2612.15057"
     - "Dwarf and low-surface-brightness galaxy catalogues in VizieR"
     - "OpenAlex full-text search on four names"
+    - "All VizieR galaxy and redshift catalogues within 8 arcsec (checked 2027-01-02): GOBLIN match"
+    - "NED galaxies at 420 to 960 km/s, RA 138 to 158, Dec 65.2 to 72.2 (checked 2027-01-02)"
+    - "Updated Nearby Galaxy Catalog (J/AJ/145/101), within 7 degrees (checked 2027-01-02)"
+    - "Text of arXiv:2312.04930, 2412.02697, 1909.12997, 1706.07039, 2212.07433 and 2612.17248 (checked 2027-01-02)"
     - "Skydex findings and attached data tables"
-  result: "Catalogued as a source, and its redshift is public in DESI DR1, but no report found that identifies it as a nearby dwarf. SIMBAD (US mirror, checked 2026-12-31) lists no object within 30 arcsec. HyperLeda could not be checked."
+  result: "Catalogued as a source, and its redshift is public in DESI DR1, and it is in the public GOBLIN table of dwarf galaxy candidates as GOBLIN J0952077+684339 (Heesters et al. 2025, J/A+A/699/A232). That table gives no distance, and the copy we could read omits the model's dwarf score. No report found that identifies it as nearby. An earlier version of this page missed the GOBLIN entry. SIMBAD (US mirror, checked 2026-12-31) lists no object within 30 arcsec. HyperLeda could not be checked."
 reported_to: "not yet"
 ---
 
@@ -93,5 +100,16 @@ DESI's own fit gives z = 0.001846 with no warning flags. The fibre sat 0.5 arcse
 ## Discussion
 - **M81 membership is unlikely.** M81 is only 0.46 degrees away on the sky, but the speeds differ by about 590 km/s.
 - **The distance is rough.** Nearby galaxies have motions of their own, so 30% either way is easily possible. That range is 6.6 to 12.3 Mpc, or M_r from -10.7 to -12.0.
-- **What was already known.** The source and its redshift were public. What this adds is the identification and the Euclid measurements.
+- **It probably belongs to a background group (added 2 January 2027).** The Updated Nearby Galaxy Catalog lists four galaxies within 7 degrees that lie behind the M81 group:
+
+| Galaxy | Speed (km/s) | Listed distance (Mpc) |
+|---|---|---|
+| NGC 2787 | 700 | 7.5 |
+| UGC 4998 | 632 | 8.2 |
+| UGC 5423 | 348 | 8.7 |
+| DDO 87 | 340 | 7.5 |
+
+The speed of this galaxy, 553 km/s, falls inside their range. If it is at their distance, M_r would be about -11.0 to -11.3. NED also lists fainter galaxies at similar speeds even closer on the sky, including DESI J146.1270+68.5632 (588 km/s, 0.7 degrees away), SDSS J094515.30+692325.9 (571 km/s, 0.9 degrees) and DESI J144.8978+69.4449 (588 km/s, 1.3 degrees). Position and speed alone do not prove that it belongs with them.
+
+- **What was already known.** The source and its redshift were public. The GOBLIN survey paper (Heesters et al. 2025) had already listed it among its dwarf galaxy candidates, without a distance. What this adds is the link between that source and its low redshift, which makes it nearby, and the Euclid measurements.
 - **What would settle it.** Hubble imaging deep enough to measure its brightest red giants would give a direct distance.
