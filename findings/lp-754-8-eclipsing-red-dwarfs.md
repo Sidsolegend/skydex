@@ -3,7 +3,7 @@ id: lp-754-8-eclipsing-red-dwarfs
 name: "LP 754-8"
 batch_count: null
 short_description: "A red dwarf 79 light-years away that is really two stars, eclipsing each other every 24.3 hours"
-claim: "LP 754-8 (TIC 10686217), a red dwarf system at 24.1 pc, is an eclipsing binary candidate with a period of 1.012696 d and eclipses 22% and 18% deep in TESS. ZTF shows the same dips."
+claim: "LP 754-8 (TIC 10686217), a red dwarf system at 24.1 pc, is an eclipsing binary candidate with a period of 1.012696 d and eclipses 22% and 18% deep in TESS. ZTF shows the same dips. Gaia DR4 spectra show both stars moving at 64 and 97 km/s, which gives masses of about 0.27 and 0.18 solar masses."
 claim_type: new discovery
 status: candidate
 kind: eclipsing-binary
@@ -43,6 +43,9 @@ summary_rows:
   - label: "Eclipse length"
     value: "about 0.9 hours"
     dim: "both eclipses"
+  - label: "Masses"
+    value: "0.27 ± 0.03 and 0.18 ± 0.02 solar masses"
+    dim: "from the speeds of both stars in 31 Gaia DR4 spectra; added 2 January 2027"
   - label: "Distance"
     value: "24.1 pc (79 light-years)"
     dim: "Gaia DR3 parallax 41.53 mas"
@@ -52,19 +55,21 @@ summary_rows:
 reproduce:
   command: null
   files:
+    - path: findings/code/lp-754-8-eclipsing-red-dwarfs/gaia_two_stars.py
+      label: "Two-star fit to the Gaia spectra"
     - path: findings/code/lp-754-8-eclipsing-red-dwarfs/tess_eclipses.csv
       label: "TESS brightness around each eclipse, 200-second images"
     - path: findings/code/lp-754-8-eclipsing-red-dwarfs/ztf_readings.csv
       label: "ZTF readings of this star"
   repo: null
-  data_inputs: "TESS full-frame images, sector 92; ZTF light curves from IRSA; Gaia DR3"
+  data_inputs: "TESS full-frame images, sector 92; ZTF light curves from IRSA; Gaia DR3; Gaia DR4 epoch RVS spectra"
 credit:
   observed_by: "NASA TESS mission; Zwicky Transient Facility; ESA Gaia"
   measured_by: "Siddharth Bansal, with AI-assisted analysis (Claude)"
   found_by: "Siddharth Bansal"
 data:
   survey: "TESS, ZTF, Gaia"
-  release: "TESS sector 92; ZTF public light curves; Gaia DR3"
+  release: "TESS sector 92; ZTF public light curves; Gaia DR3 and DR4"
   usage_rules: "Public data from MAST, IRSA and the ESA Gaia archive"
 known_check:
   date: "2027-01-01"
@@ -75,7 +80,7 @@ known_check:
     - "TESS eclipsing binaries (Prsa+ 2022); TESS variability (Fetherolf+ 2023)"
     - "Catalog of M and M eclipsing binaries (Oddo+ 2025), full table"
     - "ExoFOP, DataCite, OpenAlex, Skydex"
-  result: "The star is in the unvetted table 2 of Kostov+ 2025, a list of about 900,000 possible eclipsing stars picked by software, with no period given. No earlier source with a period or measured eclipses was found. Gaia DR4's two-body orbit tables were not checked. SIMBAD (Harvard mirror, checked 2 January 2027) lists the star only as a high proper-motion star, not as a binary or variable. Vrijmoet+ 2020, a search for unresolved red dwarf binaries, includes it without flagging it as one. TESS first observed this star in sector 54."
+  result: "The star is in the unvetted table 2 of Kostov+ 2025, a list of about 900,000 possible eclipsing stars picked by software, with no period given. No earlier source with a period or measured eclipses was found. Gaia DR4 has no entry for it in its two-body orbit, multiplicity or mass tables (checked 2 January 2027). A search of VizieR, OpenAlex, DataCite and Skydex on the same day found no earlier masses for the two stars. SIMBAD (Harvard mirror, checked 2 January 2027) lists the star only as a high proper-motion star, not as a binary or variable. Vrijmoet+ 2020, a search for unresolved red dwarf binaries, includes it without flagging it as one. TESS first observed this star in sector 54."
 reported_to: "not yet"
 ---
 
@@ -93,5 +98,20 @@ I folded TESS images from sector 92 on one steady rhythm and measured each eclip
 - **The dips come from this star.** LP 754-8 moves quickly across the sky. Among the Gaia stars nearby, its current position matches the missing light far better than any other.
 - **A second telescope agrees.** ZTF separates this star from its neighbours. Its readings dip at the same rhythm, and 14 random rhythms tested the same way all did worse.
 
+### Speeds and masses, added 2 January 2027
+Gaia DR4 released 34 separate spectra of this star. I used the 31 taken outside eclipse and fitted all of them together as two stars on a circular orbit, with the period and timing fixed by the eclipses apart from a small allowed shift.
+
+| | Star 1 | Star 2 |
+|---|---|---|
+| Speed each way (km/s) | 64 ± 3 | 97 ± 5 |
+| Mass (solar masses) | 0.27 ± 0.03 | 0.18 ± 0.02 |
+
+- **Two moving stars fit far better than one.** The fit improves by 2,653, against at most 1,182 in 12 trials with the observation times scrambled.
+- **The timing agrees.** The shift from the eclipse clock came out at 0.004 of a lap.
+- **The method recovers known answers.** Made-up pairs with the same noise and times came back within about 3 km/s.
+- **The first and second halves of the data agree.**
+
+The masses are strictly lower limits (mass times sin^3 of the tilt), but eclipses this deep need a nearly edge-on orbit, so the true values should be only slightly higher. The orbit is assumed to be circular.
+
 ## Discussion
-This is a candidate. ZTF caught the deeper eclipse with only a handful of readings and the other with fewer, so TESS carries most of the evidence. No speeds have been measured here, so the weights of the two stars are unknown. A few spectra showing both stars would settle that.
+This is a candidate. ZTF caught the deeper eclipse with only a handful of readings and the other with fewer, so TESS carries most of the evidence. The Gaia spectra support the pair independently, because both stars move in step with the eclipses. The masses are a first measurement from fairly noisy spectra, and a few sharper ones would test and improve them.

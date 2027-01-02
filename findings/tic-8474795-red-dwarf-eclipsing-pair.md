@@ -3,7 +3,7 @@ id: tic-8474795-red-dwarf-eclipsing-pair
 name: "TIC 8474795"
 batch_count: null
 short_description: "Two red dwarfs 229 light-years away that appear to pass in front of each other, dimming by about a third"
-claim: "TIC 8474795 (Gaia DR4 4212158372343370112) is a candidate detached eclipsing binary of two similar red dwarfs, with eclipses every 2.287310 d in TESS and ZTF and a likely orbital period of 4.574620 d, which is supported by a 4.68 d starspot rhythm seen in all eight years of ZTF data."
+claim: "TIC 8474795 (Gaia DR4 4212158372343370112) is a candidate detached eclipsing binary of two similar red dwarfs, with eclipses every 2.287310 d in TESS and ZTF and a likely orbital period of 4.574620 d, which is supported by a 4.68 d starspot rhythm seen in all eight years of ZTF data and by Gaia DR4 spectra of both stars, which give rough masses of 0.36 and 0.31 solar masses."
 claim_type: new discovery
 status: candidate
 kind: eclipsing-binary-candidate
@@ -119,7 +119,10 @@ summary_rows:
     dim: "formal error 0.000003 d"
   - label: "Likely orbit"
     value: "4.574620 d"
-    dim: "supported by brightness and starspots; not proven by spectra"
+    dim: "supported by brightness, starspots and Gaia spectra"
+  - label: "Rough masses"
+    value: "0.36 ± 0.08 and 0.31 ± 0.05 solar masses"
+    dim: "from 28 faint Gaia DR4 spectra; added 2 January 2027"
   - label: "Starspot rhythm"
     value: "4.68 d"
     dim: "about 2% in ZTF g and r; added 2 January 2027"
@@ -135,12 +138,16 @@ summary_rows:
 reproduce:
   command: null
   files:
+    - path: findings/code/tic-8474795-red-dwarf-eclipsing-pair/gaia_two_stars.py
+      label: "Two-star fit to the Gaia spectra"
+    - path: findings/code/tic-8474795-red-dwarf-eclipsing-pair/gaia_template_fit.py
+      label: "Stricter fit using the pattern of a brighter red dwarf"
     - path: findings/code/tic-8474795-red-dwarf-eclipsing-pair/ztf_folded.csv
       label: "ZTF g and r readings with orbital phase"
     - path: findings/code/tic-8474795-red-dwarf-eclipsing-pair/tess_eclipses.csv
       label: "Twelve measured TESS eclipses"
   repo: null
-  data_inputs: "TESS full-frame images, sectors 54 and 80; ZTF public light curves; Gaia DR4"
+  data_inputs: "TESS full-frame images, sectors 54 and 80; ZTF public light curves; Gaia DR4 catalogue and epoch RVS spectra"
 credit:
   observed_by: "NASA TESS mission; Zwicky Transient Facility; ESA Gaia"
   measured_by: "Siddharth Bansal, with AI-assisted analysis (Claude)"
@@ -160,7 +167,7 @@ known_check:
     - "ZTF low-mass eclipsing binaries (El-Badry+ 2022, 3,879 pairs)"
     - "TESS eclipsing binaries (Prsa+ 2022), ATLAS variables, ZTF variables, TEQUILA"
     - "SDSS DR20 spectra, arXiv, OpenAlex, DataCite descriptions, GitHub, Skydex"
-  result: "No earlier eclipse period found. Kostov+ 2025 lists the star, without a period, among about 900,000 unvetted software detections, together with three neighbours. ATLAS calls it a dubious variable. A ZTF list has it as a suspected variable with periods of 0.45 and 0.82 d. ALeRCE holds 24 ZTF alerts from it (ZTF18abnqitq) and labels it only as variable, not as eclipsing. SIMBAD (US mirror, checked 2026-12-31) lists it only as a star, with one paper that has not been identified or read yet. The files inside recent Zenodo records were not opened."
+  result: "No earlier eclipse period found. No earlier masses were found either (Gaia DR4 mass, multiplicity and two-body orbit tables, VizieR, OpenAlex, DataCite, Skydex, checked 2 January 2027). Kostov+ 2025 lists the star, without a period, among about 900,000 unvetted software detections, together with three neighbours. ATLAS calls it a dubious variable. A ZTF list has it as a suspected variable with periods of 0.45 and 0.82 d. ALeRCE holds 24 ZTF alerts from it (ZTF18abnqitq) and labels it only as variable, not as eclipsing. SIMBAD (US mirror, checked 2026-12-31) lists it only as a star, with one paper that has not been identified or read yet. The files inside recent Zenodo records were not opened."
 reported_to: "not yet"
 ---
 
@@ -185,5 +192,17 @@ Stars in pairs this close usually spin nearly in step with their orbit, so their
 - **There is no separate rhythm at 2.287 d.**
 - **A 1.268 d wave fits ZTF nearly as well**, because ZTF observes about once a night. TESS observes without such gaps. Sector 54 shows a wave near 4.75 d and nothing at 1.268 d. Sector 80 is too disturbed to show either clearly.
 
+### Speeds and rough masses, added 2 January 2027
+I fitted 28 Gaia DR4 spectra together as two stars on a circular orbit timed by the eclipses. These spectra are faint, so I used the light pattern of a brighter red dwarf, LP 754-8, for both stars.
+
+| Orbit tried | Improvement over one still star |
+|---|---|
+| 4.575 d | 348 |
+| 2.287 d | 158 |
+| Best of 22 trials with scrambled times | 270 |
+| Best of 16 random periods | 293 |
+
+The best speeds are 52 ± 3 and 61 ± 7 km/s, which give 0.36 ± 0.08 and 0.31 ± 0.05 solar masses. The masses are strictly lower limits (mass times sin^3 of the tilt), but eclipses this deep need a nearly edge-on orbit, so the true values should be only slightly higher. This result is weaker than one from bright spectra, and a looser fit without the fixed pattern could not pin down the speeds.
+
 ## Discussion
-The orbital period was the main open point, and the spots now favour 4.57 days. In ZTF, alternate eclipses differ by about 2.8 times the measurement error, but a model with equal eclipses fits almost as well, and in TESS they differ by only a few percent. The brightness favours two similar stars and so 4.57 days. A single brighter star with a dim companion every 2.29 days would need a star that spins at half the speed of its orbit, which is unusual for so close a pair but not impossible. A few spectra showing two sets of moving lines would settle it and give the masses.
+The orbital period was the main open point. The spots and the Gaia spectra both favour 4.57 days. In ZTF, alternate eclipses differ by about 2.8 times the measurement error, but a model with equal eclipses fits almost as well, and in TESS they differ by only a few percent. The brightness favours two similar stars and so 4.57 days. A single brighter star with a dim companion every 2.29 days would need a star that spins at half the speed of its orbit, which is unusual for so close a pair but not impossible. The Gaia spectra also argue against it. A few sharper spectra would confirm the orbit and improve the masses.
