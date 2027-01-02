@@ -3,8 +3,8 @@ id: tic-337134552-eclipsing-red-dwarfs
 name: "TIC 337134552"
 batch_count: null
 short_description: "Two red dwarfs 160 light-years away that eclipse each other every 23.6 hours, with a third star beside them"
-claim: "TIC 337134552 (Gaia DR4 72113570347479424), a red dwarf at 49 pc, is an eclipsing binary with a period of 0.983124 d and eclipses 14.0% and 10.3% deep in TESS. Gaia DR4 already lists the orbit from speeds; the eclipses are the new part."
-claim_type: new discovery
+claim: "TIC 337134552 (Gaia DR4 72113570347479424), a red dwarf at 49 pc, is an eclipsing binary with a period of 0.983124 d and eclipses 14.0% and 10.3% deep in TESS. Both parts were already listed separately: Gao et al. (2025) class it as an eclipsing star with a 0.983113 d period, and Gaia DR4 lists the orbit from speeds. What this adds is the measured eclipse depths and the match between the eclipses and the Gaia speeds."
+claim_type: measurement
 status: candidate
 kind: eclipsing-binary
 uat:
@@ -67,7 +67,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS mission; ESA Gaia"
   measured_by: "Siddharth Bansal, with AI-assisted analysis (Claude)"
-  found_by: "Siddharth Bansal (eclipses); the orbit was first published by Gaia DR4"
+  found_by: "Eclipsing class and period: Gao et al. 2025. Orbit from speeds: Gaia DR4. Found again independently by Siddharth Bansal"
 data:
   survey: "TESS, Gaia"
   release: "TESS sectors 42, 43, 70, 71; Gaia DR4"
@@ -80,8 +80,9 @@ known_check:
     - "TESS Ten Thousand Catalog (Kostov+ 2025), all tables"
     - "TESS eclipsing binaries (Prsa+ 2022)"
     - "ExoFOP, DataCite, OpenAlex, Skydex"
+    - "TESS periodic variable star catalogue (Gao+ 2025, J/ApJS/276/57), checked 2027-01-02"
     - "Catalog of M and M eclipsing binaries (arXiv:2508.13941) and its follow-up (arXiv:2610.22625): their candidates come from TESS sectors 1 to 26"
-  result: "Gaia DR4 lists the 0.9831 d orbit from speeds alone, with no eclipses. The star is also in the unvetted table 2 of Kostov+ 2025 (possible eclipsing stars picked by software, with no period). No earlier source with the eclipses measured was found. TESS first observed this star in sector 42. SIMBAD (US mirror, checked 2026-12-31) lists the star as G 4-8, a high proper motion star with 11 papers, which have not been read yet. The third star beside it was already known (WDS 02163+1013). The WDS and Skiff spectral type entries do not mention eclipses."
+  result: "Gaia DR4 lists the 0.9831 d orbit from speeds alone, with no eclipses. The star is also in the unvetted table 2 of Kostov+ 2025 (possible eclipsing stars picked by software, with no period). CORRECTION, 2 January 2027: an earlier version of this page said the eclipses were new. They are not. Gao et al. (2025, arXiv:2412.06175) already list this star as type EA (an eclipsing star) with a period of 0.983113 d and a class probability of 0.90. No earlier source giving the separate depths of the two eclipses, or matching them to the Gaia speeds, was found. TESS first observed this star in sector 42. SIMBAD (US mirror, checked 2026-12-31) lists the star as G 4-8, a high proper motion star with 11 papers. Going by their titles, they are catalogues of motions, nearby stars and star sizes, and a survey for late red dwarfs; their full texts have not been read. The third star beside it was already known (WDS 02163+1013). The WDS and Skiff spectral type entries do not mention eclipses."
 reported_to: "not yet"
 ---
 
@@ -89,7 +90,7 @@ reported_to: "not yet"
 Two small red stars circle each other in less than a day. Seen from here, each one passes in front of the other, so the light drops by about a seventh, then by about a tenth half a lap later. A third red star sits close beside them.
 
 ## Introduction
-Pairs like this let astronomers measure the weights and sizes of small stars directly. Gaia DR4 had already found this pair from its changing speed. It did not say that the pair eclipses.
+Pairs like this let astronomers measure the weights and sizes of small stars directly. Gaia DR4 had already found this pair from its changing speed. It did not say that the pair eclipses, but a separate catalogue of TESS variable stars (Gao et al. 2025) had already classed it as an eclipsing star with the same period.
 
 ## Methods
 I measured each eclipse in TESS data from four sectors and fitted one steady rhythm. I then took the 22 usable Gaia speeds and placed them on the eclipse clock, without letting the timing move.

@@ -3,7 +3,7 @@ id: tic-26692196-orange-dwarf-eclipsing-pair
 name: "TIC 26692196"
 batch_count: null
 short_description: "An orange dwarf about 2,900 light-years away, dimmed by a quarter every 47 hours, probably by a cooler companion"
-claim: "TIC 26692196 (Gaia DR3 1891963094236655104) is a candidate detached eclipsing binary with an orbital period of 1.956854 d, a main eclipse about 24% deep and a second eclipse about 4% deep in ZTF r, both seen again in two TESS sectors."
+claim: "TIC 26692196 (Gaia DR3 1891963094236655104) is a candidate detached eclipsing binary with an orbital period of 1.956854 d, a main eclipse about 24% deep and a second eclipse about 4% deep in ZTF r, both seen again in two TESS sectors. The eclipses also run early and late by about 8 minutes in a way that fits a third star on the 1,053 d orbit listed by Gaia DR4."
 claim_type: new discovery
 status: candidate
 kind: eclipsing-binary-candidate
@@ -116,9 +116,9 @@ summary_rows:
   - label: "Star"
     value: "G = 16.06, BP-RP = 1.52, about 900 pc"
     dim: "LAMOST type K7, from a weak 2011 spectrum"
-  - label: "Possible third star"
-    value: "1,053 d orbit in Gaia DR4"
-    dim: "period error 31 d, significance 8.4; found by Gaia, not by me"
+  - label: "Likely third star"
+    value: "1,053 d orbit in Gaia DR4; eclipse times agree"
+    dim: "orbit found by Gaia, not by me: period error 31 d, significance 8.4"
 reproduce:
   command: null
   files:
@@ -162,13 +162,25 @@ My search of TESS data first flagged a different star, the red dwarf TIC 2669219
 - **Second eclipse.** A model with a smaller dip at the halfway point fits ZTF clearly better than one without it. The same test at other phases gives nothing more than half as deep.
 - **TESS sees both.** In sectors 56 and 83 the halfway dip is at least 7 times larger than anything at the other phases tested.
 - **Unequal stars.** The unequal dips rule out the other simple reading, two near-identical stars on a 3.9 d orbit. The second dip is 17% of the main one in ZTF r and about 39% in TESS, which sees redder light. A cooler companion would do that.
-- **Possibly a third star.** Gaia DR4 separately lists a slow wobble of this star on the sky, with a period of 1,053 ± 31 d. That is far too slow to be the eclipsing pair, so a third star is the likely cause. If it gives off little light, and the pair weighs about one solar mass together, it would need at least about 0.3 solar masses.
+- **Probably a third star.** Gaia DR4 separately lists a slow wobble of this star on the sky, with a period of 1,053 ± 31 d. That is far too slow to be the eclipsing pair, so a third star is the likely cause. If it gives off little light, and the pair weighs about one solar mass together, it would need at least about 0.3 solar masses.
 
 ## Discussion
 There are no measured speeds, so the masses are unknown. The companion could be a smaller red dwarf, but that is an inference from the colours of the dips. The true TESS depths are not given because other stars share its pixels.
 
 The star is also brighter than a normal K7 dwarf at its distance, by very roughly one magnitude. Light from the third star, or a main star larger than normal, could explain it. If there is extra light, the real eclipses are deeper than listed. The depth of the second dip also varied between the two halves of the ZTF data (4.6% and 2.6%), and I have not found out why.
 
-A third star should also make the eclipses run a few minutes early and late. The ZTF times fit slightly better with such a shift at 1,053 d, but another trial period did just as well, so this is not confirmation.
+### Eclipse timing, added 2 January 2027
+A third star should make the eclipses run early and late as the pair moves toward and away from us. I fitted the ZTF eclipses with a steady clock plus one slow wave, trying 170 wave periods from 150 to 4,000 d without using the Gaia value.
+
+- **The wave is clearly preferred to a steady clock.** The best period is about 1,000 d, and 1,053 d fits almost as well. The full swing is about 17 minutes.
+- **One other period fits equally well, about 584 d.** The timing alone cannot choose between them. The Gaia orbit favours the longer one.
+- **TESS was kept out of the fit and agrees with it.**
+
+| TESS sector | Measured | Predicted by the 1,053 d wave | Predicted by a steady clock |
+|---|---|---|---|
+| 56 (2022) | 6.6 ± 1.1 min early | 5.8 min early | on time |
+| 83 (2024) | 0.0 ± 1.1 min | 1.0 min early | on time |
+
+The swing is roughly three times what the Gaia wobble would give if the third star were dark, though that ratio is poorly known. A third star that shines would explain this, because its light hides part of the wobble, and it would also explain why the system looks too bright. If the pair weighs about one solar mass, the swing needs a third star of very roughly 0.5 to 1 solar mass. Its own light has not been seen directly.
 
 A few spectra spread over one orbit would show how fast the star moves and give a first estimate of the masses.

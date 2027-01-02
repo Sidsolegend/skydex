@@ -3,7 +3,7 @@ id: tic-8474795-red-dwarf-eclipsing-pair
 name: "TIC 8474795"
 batch_count: null
 short_description: "Two red dwarfs 229 light-years away that appear to pass in front of each other, dimming by about a third"
-claim: "TIC 8474795 (Gaia DR4 4212158372343370112) is a candidate detached eclipsing binary of two similar red dwarfs, with eclipses every 2.287310 d in TESS and ZTF and a likely orbital period of 4.574620 d."
+claim: "TIC 8474795 (Gaia DR4 4212158372343370112) is a candidate detached eclipsing binary of two similar red dwarfs, with eclipses every 2.287310 d in TESS and ZTF and a likely orbital period of 4.574620 d, which is supported by a 4.68 d starspot rhythm seen in all eight years of ZTF data."
 claim_type: new discovery
 status: candidate
 kind: eclipsing-binary-candidate
@@ -119,7 +119,10 @@ summary_rows:
     dim: "formal error 0.000003 d"
   - label: "Likely orbit"
     value: "4.574620 d"
-    dim: "assumes two similar stars; not proven"
+    dim: "supported by brightness and starspots; not proven by spectra"
+  - label: "Starspot rhythm"
+    value: "4.68 d"
+    dim: "about 2% in ZTF g and r; added 2 January 2027"
   - label: "Deeper eclipse"
     value: "BJD(TDB) 2459769.3119 + N x 4.574620"
     dim: "formal error 0.0046 d"
@@ -175,5 +178,12 @@ ZTF shows the dips at the position of this star, across 25 separate eclipses, at
 
 The star is 0.75 mag brighter than the median nearby star of the same colour in the Gaia nearby star catalogue. That is what two equal stars seen as one would give.
 
+### Starspots, added 2 January 2027
+Stars in pairs this close usually spin nearly in step with their orbit, so their spots can show which orbit is right. I removed the eclipses from the ZTF data and searched for a repeating wave between 1.05 and 20 d.
+
+- **The best rhythm is 4.679 d**, 2.3% longer than the 4.575 d orbit. Between 2.1 and 5.3 d it is the strongest one in each of the eight years taken alone, and in both the g and r bands.
+- **There is no separate rhythm at 2.287 d.**
+- **A 1.268 d wave fits ZTF nearly as well**, because ZTF observes about once a night. TESS observes without such gaps. Sector 54 shows a wave near 4.75 d and nothing at 1.268 d. Sector 80 is too disturbed to show either clearly.
+
 ## Discussion
-The orbital period is the main open point. In ZTF, alternate eclipses differ by about 2.8 times the measurement error, but a model with equal eclipses fits almost as well, and in TESS they differ by only a few percent. The brightness favours two similar stars and so 4.57 days. A single brighter star with a dim companion every 2.29 days is not ruled out. A few spectra showing two sets of moving lines would settle it and give the masses.
+The orbital period was the main open point, and the spots now favour 4.57 days. In ZTF, alternate eclipses differ by about 2.8 times the measurement error, but a model with equal eclipses fits almost as well, and in TESS they differ by only a few percent. The brightness favours two similar stars and so 4.57 days. A single brighter star with a dim companion every 2.29 days would need a star that spins at half the speed of its orbit, which is unusual for so close a pair but not impossible. A few spectra showing two sets of moving lines would settle it and give the masses.
